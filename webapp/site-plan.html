@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en-us">
+	<head>
+		<meta charset="utf-8" />
+		<title>Site Plan</title>
+		<link type="text/css" rel="stylesheet" href="site-plan.css" />
+	</head>
+
+	<body>
+		<header>
+			<h1>StudySpoon Final Project Plan</h1>
+			<h2> Grace Thompson</h2>
+			<h2>WDD 131</h2>
+			<!-- In the header above, add the name or your site, your name and class number. For example if you are in section 3 you would put WDD 131.03 -->
+		</header>
+		<main>
+			<hr/>
+			<h2>Overview</h2>
+			<h3>Purpose</h3>
+			<p>The purpose of this website is to help college students save time, 
+                money, and stress in the kitchen by providing an interactive easy-recipe 
+                tracker and custom meal maker. Visitors can browse budget-friendly meals 
+                designed for limited dorm or apartment equipment, track which recipes they 
+                have cooked or saved, and add their own quick go-to recipes to the collection.</p>
+			<!-- change this -->
+
+			<h3>Audience</h3>
+			<p>The target audience is college students (ages 18–25) living in dorms or shared 
+                apartments who have busy class schedules, tight grocery budgets, and limited 
+                cooking experience or kitchen appliances (such as a microwave, single skillet, 
+                or slow cooker). </p>
+			<!-- change this -->
+
+			<h3>Dynamic elements</h3>
+			<p>
+                <ul>
+                    <li>Dynamic Recipe Rendering: Loads and displays starter recipe cards on the page from a JavaScript array of recipe objects.</li>
+                    <li>Category & Equipment Filtering: Allows users to filter recipes by prep time (e.g., Under 10 Mins, Under 20 Mins), equipment (Microwave, One-Pan, Slow Cooker), or "Cooked / Favorites" status using conditional logic.</li>
+                    <li>Interactive Meal Tracker:Lets users click a "Mark as Cooked" or "Favorite" button on any recipe card, dynamically updating the card's status badge and incrementing a live "Meals Cooked" counter at the top of the page.</li>
+                    <li>Custom Recipe Maker Form: Listens for form submissions so users can input their own easy recipe (title, prep time, equipment, ingredients, and instructions), adds the new object to the recipe array, and immediately displays it on the screen.</li>
+                    <li>Expandable Recipe View: Clicking a recipe lets users toggle full instructions and check off ingredients as they cook.</li>   
+                </ul>
+            </p>
+			<!-- change this -->
+
+			<hr />
+			<h2>Branding</h2>
+			<h3>Website Logo</h3>
+			<!-- Replace this with some sort of logo for your site.  A logo can be as simple as the name of your site in a nice font :) -->
+			<img src="StudySpoonreallogo.jpg" alt="Logo image" id="logoimg" />
+			<hr />
+			<h2>Style Guide</h2>
+
+			<h3>Color Palette</h3>
+			<!--  The colors you choose for a website are one of the most important decisions you will make. Follow the instructions on the activity in iLearn then return and replace the color codes below with the hex color codes (the 6 digit numbers that show at the bottom of each color) for the colors you have chosen below.  You should have at least 2 colors but do not have to fill in all 4 if you do not need them.  -->
+
+			<!-- Copy and paste the URL to your finished palette below Make sure to paste it into both spots -->
+			Palette URL:
+			<a href="https://coolors.co/fcaa67-b0413e-ffffc7-548687-473335"target="_blank">https://coolors.co/fcaa67-b0413e-ffffc7-548687-473335</a>
+
+			<table class="colors">
+				<tbody>
+					<tr>
+						<th>Primary</th>
+						<th>Secondary</th>
+						<th>Accent 1</th>
+						<th>Accent 2</th>
+					</tr>
+					<!-- Replace the numbers in the boxes below with your hex color codes. Then switch to the site-plan.css file and change your colors there as well. -->
+					<tr>
+						<td class="primary">[#B0413E]</td>
+						<td class="secondary">[#FFFFC7]</td>
+						<td class="accent1">[#473335]</td>
+						<td class="accent2">[#548687]</td>
+					</tr>
+				</tbody>
+			</table>
+
+			
+
+			<h3>Pseudocode for your project</h3>
+
+			<p>
+
+                    1. Set up the starter recipes
+                         Make a list (array) of recipe objects. Each recipe needs a title, prep time, 
+                            equipment type, photo, list of ingredients, cooking steps, and a true/false 
+                                 tag to track if I've cooked it yet.
+
+                    <br> 
+                    2. Grab the HTML elements I need
+                    Connect to the recipe container, the filter buttons/dropdown, the search box, 
+                    the "Meals Cooked" counter at the top, and the "Add a Recipe" form.
+
+                    <br>
+                    3. Show recipes on the page (renderRecipes)
+                    - Clear out whatever recipe cards are currently showing.
+                    - If the list is empty, show a quick message saying no recipes matched.
+                    - Otherwise, loop through the recipes and build a card for each one with its 
+                            photo, title, prep time, equipment tag, and buttons.
+                    - If a recipe is marked as cooked, highlight the card so it stands out.
+                    - Update the "Meals Cooked" counter at the top.
+
+                    <br>
+                    4. Filter and search recipes (filterRecipes)
+                    - Check which equipment/time filter is picked and what's typed in the search bar.
+                    - Filter the main recipe array to keep only the meals that match both.
+                    - Send that smaller list to renderRecipes() to update the screen.
+
+                    <br>
+                    5. Mark a meal as cooked (toggleCooked)
+                    - When the user clicks "Mark as Cooked" on a card, find that recipe in the list.
+                    - Switch its cooked status between true and false.
+                    - Refresh the cards and update the counter.
+
+                    <br>
+                    6. Add a custom recipe (addNewRecipe)
+                    - When the user submits the form, stop the page from refreshing.
+                    - Grab what they typed into the title, time, equipment, ingredients, and steps boxes.
+                    - Make sure the boxes aren't blank.
+                    - Save it as a new recipe object in the main array, clear the form, and refresh 
+                        the recipe grid so their new meal pops up right away.
+
+                    <br>
+                    7. Listen for user actions
+                    - Run filterRecipes() whenever the user changes a filter or types in the search bar.
+                    - Run addNewRecipe() when the user submits the new recipe form.
+                    - Run toggleCooked() or expand the full recipe instructions when a user clicks 
+                        the buttons on a recipe card.
+
+                    <br>
+                    8. Start the app
+                    When the page first loads, run renderRecipes() with the full starter list.
+
+			</p>
+
+			<h3>Wireframes</h3>
+			<p>
+				Create wireframes for your project page(s). One for each page and list them
+				here. 
+			</p>
+
+			<h3>Landing page</h3>
+			<p>
+				[Any additional details about home that the wireframe does not make
+				clear]
+			</p>
+			<img src="studyspoonwireframe.jpg" alt="home page wireframe" id="StudySpoon"/>
+
+	
+		</main>
+	</body>
+</html>
