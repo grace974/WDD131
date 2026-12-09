@@ -583,25 +583,6 @@ button {
 }
 
 
-/* TABLET RESPONSIVENESS */
-@media screen and (max-width: 900px) {
-
-    .recipe-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .hero {
-        gap: 30px;
-    }
-
-    .hero-image img {
-        height: 330px;
-    }
-
-}
-
-
-/* MOBILE RESPONSIVENESS */
 @media screen and (max-width: 650px) {
 
     .site-header {

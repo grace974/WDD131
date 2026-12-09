@@ -540,7 +540,7 @@ function filterRecipes() {
 
         const matchesTime =
             selectedTime === "all" ||
-            recipe.time < Number(selectedTime);
+            recipe.time <= Number(selectedTime);
 
 
         // Filter by equipment.
