@@ -4,146 +4,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="description" content="StudySpoon helps college students find affordable, quick, and easy recipes. Save favorites, track meals, and create your own recipes.">
-
     <meta name="author" content="Grace Thompson">
-
     <meta property="og:title" content="StudySpoon | Easy College Cooking">
     <meta property="og:description" content="Affordable, easy recipes for busy college students.">
     <meta property="og:type" content="website">
-
     <title>StudySpoon | Easy College Cooking</title>
-
     <link rel="stylesheet" href="recipe.css">
     <script src="recipe.js" defer></script>
 </head>
-
 <body>
     <header class="site-header">
         <div class="header-content">
-
             <a href="#home" class="logo-link">
                 <img src="StudySpoonreallogo.jpg"
                      alt="StudySpoon logo"
                      class="logo">
             </a>
-
             <div class="brand-text">
                 <h1>StudySpoon</h1>
                 <p>Good food. Small budgets. Less stress.</p>
             </div>
-
-            <button class="menu-toggle" id="menuToggle"
-                    aria-label="Toggle navigation"
-                    aria-expanded="false">
-                ☰
-            </button>
-
+            <button class="menu-toggle" id="menuToggle"aria-label="Toggle navigation"aria-expanded="false">☰ </button>
             <nav class="navigation" id="navigation">
                 <a href="#home">Home</a>
                 <a href="#recipes">Recipes</a>
                 <a href="#tracker">Meal Tracker</a>
                 <a href="#addRecipe">Add Recipe</a>
             </nav>
-
         </div>
     </header>
-
-
     <main>
-
-        <!-- HERO SECTION -->
         <section class="hero" id="home">
-
             <div class="hero-content">
-                <p class="eyebrow">COLLEGE COOKING MADE SIMPLE</p>
-
+                <p class="statement">COLLEGE COOKING MADE SIMPLE</p>
                 <h2>Less Stress.<br>More Delicious.</h2>
-
                 <p>
                     Eating well in college doesn't have to be expensive
                     or complicated. Find quick recipes, save your
                     favorites, and make cooking easier one meal at a time.
                 </p>
-
                 <a href="#recipes" class="primary-button">
                     Find Your Next Meal
                 </a>
             </div>
-
             <div class="hero-image">
                 <img
                     src="https://images.unsplash.com/photo-1547592180-85f173990554?w=900"
                     alt="Healthy colorful meal in a bowl">
             </div>
-
         </section>
-
-
-        <!-- MEAL TRACKER -->
         <section class="tracker-section" id="tracker">
-
             <div class="section-heading">
-                <p class="eyebrow">YOUR PROGRESS</p>
+                <p class="statement">YOUR PROGRESS</p>
                 <h2>Your Meal Tracker</h2>
                 <p>Every meal counts! Keep track of what you've cooked.</p>
             </div>
-
             <div class="tracker-cards">
-
                 <div class="tracker-card">
                     <span class="tracker-icon">🍽️</span>
                     <h3 id="mealsCooked">0</h3>
                     <p>Meals Cooked</p>
                 </div>
-
                 <div class="tracker-card">
                     <span class="tracker-icon">❤️</span>
                     <h3 id="favoriteCount">0</h3>
                     <p>Favorite Recipes</p>
                 </div>
-
                 <div class="tracker-card">
                     <span class="tracker-icon">📖</span>
                     <h3 id="recipeCount">0</h3>
                     <p>Total Recipes</p>
                 </div>
-
             </div>
-
         </section>
-
-
-        <!-- RECIPE SECTION -->
         <section class="recipes-section" id="recipes">
-
             <div class="section-heading">
-                <p class="eyebrow">FIND SOMETHING DELICIOUS</p>
+                <p class="statement">FIND SOMETHING DELICIOUS</p>
                 <h2>Explore Recipes</h2>
                 <p>Quick, affordable meals made for college life.</p>
             </div>
-
-
-            <!-- SEARCH -->
             <div class="search-container">
-
                 <label for="searchInput">Search recipes</label>
-
-                <input
-                    type="search"
-                    id="searchInput"
-                    placeholder="Search by recipe or ingredient...">
-
+                <input type="search"id="searchInput" placeholder="Search by recipe or ingredient...">
             </div>
-
-
-            <!-- FILTERS -->
             <div class="filter-container">
-
                 <div class="filter-group">
                     <label for="timeFilter">Prep Time</label>
-
                     <select id="timeFilter">
                         <option value="all">All Times</option>
                         <option value="10">Under 10 Minutes</option>
@@ -151,11 +98,8 @@
                         <option value="30">Under 30 Minutes</option>
                     </select>
                 </div>
-
-
                 <div class="filter-group">
                     <label for="equipmentFilter">Equipment</label>
-
                     <select id="equipmentFilter">
                         <option value="all">All Equipment</option>
                         <option value="Microwave">Microwave</option>
@@ -164,11 +108,8 @@
                         <option value="No-Cook">No-Cook</option>
                     </select>
                 </div>
-
-
                 <div class="filter-group">
                     <label for="statusFilter">Recipe Status</label>
-
                     <select id="statusFilter">
                         <option value="all">All Recipes</option>
                         <option value="cooked">Cooked</option>
@@ -176,70 +117,30 @@
                         <option value="favorites">Favorites</option>
                     </select>
                 </div>
-
-
-                <button type="button" id="clearFilters"
-                        class="clear-button">
-                    Clear Filters
-                </button>
-
+                <button type="button" id="clearFilters"class="clear-button"> Clear Filters </button>
             </div>
-
-
-            <!-- RECIPE CARDS GENERATED WITH JAVASCRIPT -->
             <div class="recipe-grid" id="recipeContainer">
-
                 <p class="loading-message">Loading recipes...</p>
-
             </div>
-
         </section>
-
-
-        <!-- ADD YOUR OWN RECIPE -->
         <section class="add-recipe-section" id="addRecipe">
-
             <div class="section-heading">
                 <p class="eyebrow">MAKE IT YOUR OWN</p>
                 <h2>Add Your Own Recipe</h2>
-
-                <p>
-                    Have a favorite easy meal? Add it to your
-                    personal StudySpoon recipe collection!
-                </p>
+                <p> Have a favorite easy meal? Add it to your personal StudySpoon recipe collection!</p>
             </div>
-
-
             <form id="recipeForm" class="recipe-form">
-
                 <div class="form-group">
                     <label for="recipeTitle">Recipe Name *</label>
-
-                    <input
-                        type="text"
-                        id="recipeTitle"
-                        placeholder="Example: Cheesy Chicken Wrap"
-                        required>
+                    <input type="text" id="recipeTitle" placeholder="Example: Cheesy Chicken Wrap" required>
                 </div>
-
-
                 <div class="form-row">
-
                     <div class="form-group">
                         <label for="recipeTime">Prep Time (minutes) *</label>
-
-                        <input
-                            type="number"
-                            id="recipeTime"
-                            min="1"
-                            placeholder="15"
-                            required>
+                        <input type="number" id="recipeTime" min="1" placeholder="15"required>
                     </div>
-
-
                     <div class="form-group">
                         <label for="recipeEquipment">Equipment *</label>
-
                         <select id="recipeEquipment" required>
                             <option value="">Choose Equipment</option>
                             <option value="Microwave">Microwave</option>
@@ -248,80 +149,40 @@
                             <option value="No-Cook">No-Cook</option>
                         </select>
                     </div>
-
                 </div>
-
-
                 <div class="form-group">
                     <label for="recipeImage">Recipe Image URL (optional)</label>
-
-                    <input
-                        type="url"
-                        id="recipeImage"
-                        placeholder="https://example.com/image.jpg">
+                    <input type="url" id="recipeImage"placeholder="https://example.com/image.jpg">
                 </div>
-
-
                 <div class="form-group">
                     <label for="recipeIngredients">
                         Ingredients *
                     </label>
-
                     <textarea
                         id="recipeIngredients"
                         rows="5"
                         placeholder="Enter each ingredient on a new line..."
                         required></textarea>
                 </div>
-
-
                 <div class="form-group">
-                    <label for="recipeInstructions">
-                        Cooking Instructions *
-                    </label>
-
-                    <textarea
-                        id="recipeInstructions"
-                        rows="5"
-                        placeholder="Enter your cooking instructions..."
-                        required></textarea>
+                    <label for="recipeInstructions"> Cooking Instructions * </label>
+                    <textarea id="recipeInstructions" rows="5" placeholder="Enter your cooking instructions..."required></textarea>
                 </div>
-
-
-                <button type="submit" class="primary-button">
-                    Add My Recipe
-                </button>
-
-                <p id="formMessage" class="form-message"
-                   aria-live="polite"></p>
-
+                <button type="submit" class="primary-button"> Add My Recipe</button>
+                <p id="formMessage" class="form-message" aria-live="polite"></p>
             </form>
-
         </section>
-
     </main>
-
-
-    <!-- FOOTER -->
     <footer class="site-footer">
-
         <h2>StudySpoon</h2>
-
         <p>Good food. Small budgets. Less stress.</p>
-
         <div class="footer-links">
             <a href="#home">Home</a>
             <a href="#recipes">Recipes</a>
             <a href="#tracker">Meal Tracker</a>
             <a href="#addRecipe">Add Recipe</a>
         </div>
-
-        <p class="copyright">
-            &copy; <span id="currentYear"></span> StudySpoon.
-            Made for college life.
-        </p>
-
+        <p class="copyright">  &copy; <span id="currentYear"></span> StudySpoon. Made for college life. </p>
     </footer>
-
 </body>
 </html>
